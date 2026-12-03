@@ -2,6 +2,16 @@
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
+<script id="qr-forward-to-december">
+/* 2026-12-03: 12월호 지면의 영문소식지 QR(m.site.naver.com/2h1B1)이 이 11월호 주소를 가리켜 12월호로 넘긴다.
+   11월호를 보려면 주소 뒤에 ?view=11. 기사 바로가기(#sec-...)와 사이트 안에서의 이동은 그대로 11월호. */
+(function(){
+  if(location.hostname!=='news.mpublisher.com') return;
+  if(location.search||location.hash) return;
+  if(document.referrer.indexOf(location.origin+'/')===0) return;
+  location.replace('/newsletter/dongjak-2026-12/');
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dongjak Newsletter — November Issue Vol.600</title>
 <meta name="description" content="Dongjak Newsletter, November issue (Vol.600) — bilingual (KO/EN) mobile newsletter with a calendar-style table of contents, search, and read-aloud, including a hands-free 'read to me' voice command for visually impaired readers">
