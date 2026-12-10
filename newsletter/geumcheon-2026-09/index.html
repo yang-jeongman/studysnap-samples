@@ -1209,8 +1209,28 @@ function collectText(screenId){
   scr.querySelectorAll(sel).forEach(n=> parts.push(n.innerText));
   return parts.join('. ');
 }
+function ttsUnsupported(){
+  var NL=String.fromCharCode(10);
+  var ua=(navigator.userAgent||'').toLowerCase();
+  var android=ua.indexOf('android')>=0;
+  var kakao=ua.indexOf('kakaotalk')>=0;
+  var marks=['kakaotalk','naver(inapp','daumapps','instagram','fban','fbav','fb_iab','line/','band/','; wv)'];
+  var inApp=false;
+  for(var i=0;i<marks.length;i++){ if(ua.indexOf(marks[i])>=0){ inApp=true; break; } }
+  var other=android?'크롬 또는 삼성 인터넷':'크롬 또는 사파리';
+  var msg='이 화면에서는 음성 읽기를 쓸 수 없습니다.'+NL+(inApp?'카카오톡, 네이버 같은 앱 안에서 열린 화면일 수 있습니다.'+NL:'')+other+'에서 열어 주세요.';
+  var url=location.href.split('#')[0];
+  if(inApp && android){
+    if(confirm(msg+NL+NL+'지금 바로 다른 브라우저로 열까요?')){
+      if(kakao){ location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url); }
+      else { location.href='intent://'+url.replace('https://','').replace('http://','')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end'; }
+    }
+    return;
+  }
+  alert(msg);
+}
 function toggleTTS(screenId,btn){
-  if(!('speechSynthesis' in window)){ alert('이 브라우저는 음성 읽기를 지원하지 않습니다.'); return; }
+  if(!('speechSynthesis' in window)){ ttsUnsupported(); return; }
   if(ttsOn===btn){ stopTTS(); return; }
   stopTTS();
   const lang=document.documentElement.getAttribute('data-lang');
