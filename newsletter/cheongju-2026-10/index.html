@@ -1250,7 +1250,7 @@ function ttsUnsupported(){
   for(var i=0;i<marks.length;i++){ if(ua.indexOf(marks[i])>=0){ inApp=true; break; } }
   var other=android?'크롬 또는 삼성 인터넷':'크롬 또는 사파리';
   var msg='이 화면에서는 음성 읽기를 쓸 수 없습니다.'+NL+(inApp?'카카오톡, 네이버 같은 앱 안에서 열린 화면일 수 있습니다.'+NL:'')+other+'에서 열어 주세요.';
-  var url=location.href.split('#')[0];
+  var url=location.href;
   if(inApp && android){
     if(confirm(msg+NL+NL+'지금 바로 다른 브라우저로 열까요?')){
       if(kakao){ location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url); }
