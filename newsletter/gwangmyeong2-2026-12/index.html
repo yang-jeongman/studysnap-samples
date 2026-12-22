@@ -726,8 +726,8 @@
       <span class="a11y-ico">🎙️</span>
       <span class="a11y-t">
         <b><span class="lang-ko">시각장애인용 음성명령</span><span class="lang-en">Voice command for visually impaired readers</span></b>
-        <span class="lang-ko">화면을 한 번 터치하면 상시 듣기가 시작됩니다. 이후 "읽어줘"라고 말하면 현재 화면을 조금 빠른 속도(1.3배)로 읽어드립니다. Chrome 등 일부 브라우저에서만 지원되며, iOS Safari에서는 지원되지 않습니다.</span>
-        <span class="lang-en">One tap anywhere starts always-on listening. After that, say "read to me" and this screen is read aloud at a slightly faster pace (1.3x). Supported on Chrome and similar browsers only — not available on iOS Safari.</span>
+        <span class="lang-ko">화면을 한 번 터치하면 상시 듣기가 시작됩니다. 이후 "읽어줘"라고 말하면 현재 화면을 읽기 버튼과 같은 속도로 읽어드립니다. Chrome 등 일부 브라우저에서만 지원되며, iOS Safari에서는 지원되지 않습니다.</span>
+        <span class="lang-en">One tap anywhere starts always-on listening. After that, say "read to me" and this screen is read aloud at the same speed as the read-aloud button. Supported on Chrome and similar browsers only — not available on iOS Safari.</span>
       </span>
     </div>
   </div>
@@ -1648,7 +1648,7 @@ function fastReadCurrentScreen(){
   if(!text) return;
   var u=new SpeechSynthesisUtterance(text);
   u.lang = lang==='en' ? 'en-US' : 'ko-KR';
-  u.rate = 1.3; u.pitch = 1.0;
+  u.rate = 1.0; u.pitch = 1.0;
   var vs=speechSynthesis.getVoices().filter(v=>v.lang && v.lang.toLowerCase().startsWith(lang==='en'?'en':'ko'));
   if(vs[0]) u.voice=vs[0];
   u.onstart=()=>{ voiceSelfSpeaking=true; try{ if(voiceRecog) voiceRecog.stop(); }catch(e){} showVoiceBadge('reading'); };
