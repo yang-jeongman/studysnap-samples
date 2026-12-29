@@ -1302,13 +1302,8 @@ function updatePager(){
     x0=null; y0=null; tblWrap=null;
     if(dt > 700) return;
     if(Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy)*1.6) return;
-    // 2026-10-28 규칙5: 표 안쪽 가로 스크롤이 터치 시작점이면, 그 표가 스크롤 가능한
-    // 방향의 끝(좌/우 edge)에 이미 도달했을 때만 섹션 전환을 허용한다.
-    if(tw){
-      const atLeft = tw.scrollLeft <= 0, atRight = tw.scrollLeft + tw.clientWidth >= tw.scrollWidth - 1;
-      if(dx < 0 && !atRight) return;
-      if(dx > 0 && !atLeft) return;
-    }
+    // 가로 스크롤되는 표 안에서 시작한 스와이프는 표 스크롤 전용(끝까지 밀면 페이지가 넘어가던 문제 수정, 2026-12-30)
+    if(tw && tw.scrollWidth > tw.clientWidth + 1) return;
     navRel(dx < 0 ? 1 : -1);
   }, {passive:true});
   document.addEventListener('keydown', e=>{

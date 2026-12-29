@@ -1075,11 +1075,8 @@ function updatePager(){
     x0=null; y0=null;
     if(dt > 700) return;
     if(Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy)*1.6) return;
-    if(hscroll){
-      const atLeft = hscroll.scrollLeft <= 1;
-      const atRight = hscroll.scrollLeft + hscroll.clientWidth >= hscroll.scrollWidth - 1;
-      if((dx < 0 && !atRight) || (dx > 0 && !atLeft)) return;
-    }
+    // 가로 스크롤되는 표 안에서 시작한 스와이프는 표 스크롤 전용(끝까지 밀면 페이지가 넘어가던 문제 수정, 2026-12-30)
+    if(hscroll && hscroll.scrollWidth > hscroll.clientWidth + 1){ hscroll=null; return; }
     navRel(dx < 0 ? 1 : -1);
   }, {passive:true});
   document.addEventListener('keydown', e=>{
