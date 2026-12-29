@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="ko" data-lang="ko">
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -398,8 +398,8 @@
   </button>
   <span class="spacer"></span>
   <span class="lang-seg" role="group" aria-label="language">
-    <button id="lg-ko" onclick="setLang('ko')">한국어</button>
-    <button id="lg-en" class="on" onclick="setLang('en')">ENG</button>
+    <button id="lg-ko" class="on" onclick="setLang('ko')">한국어</button>
+    <button id="lg-en" onclick="setLang('en')">ENG</button>
   </span>
   <span class="lang-seg fs-seg" role="group" aria-label="text size">
     <button onclick="bumpFS(-1)" aria-label="smaller">A−</button>
@@ -1266,7 +1266,7 @@ function linkPicMirrors(){
   try{
     var qlang=new URLSearchParams(location.search).get('lang');
     if(qlang==='ko'||qlang==='en') setLang(qlang);
-    else{ var l=localStorage.getItem('dj_lang'); if(l) setLang(l); }
+    /* 저장된 언어는 복원하지 않는다: 모든 소식지는 한글로 먼저 열린다(2026-12-29, 동작구청 영어 기본 호도 한글 우선으로 변경) */
   }catch(e){}
   try{ var f=parseInt(localStorage.getItem('dj_fs')); if(f) setFS(f); }catch(e){}
   try{ linkPicMirrors(); }catch(e){}
